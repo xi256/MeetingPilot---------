@@ -1,0 +1,36 @@
+claude:
+  api_key: "${CLAUDE_API_KEY}"
+  model: "claude-opus-4-7"
+  max_tokens: 4096
+
+crewai:
+  agents:
+    - name: "transcriber"
+      role: "会议转录员"
+      goal: "将音频或文字转换为结构化会议记录"
+      backstory: "你是一个专业的会议记录助手，擅长从原始输入中提取关键信息"
+
+    - name: "summarizer"
+      role: "会议摘要员"
+      goal: "从转录内容中提取决策点和关键讨论"
+      backstory: "你是一个经验丰富的会议分析师，擅长识别重要决策和行动项"
+
+    - name: "task_extractor"
+      role: "任务拆解员"
+      goal: "从讨论中识别待办任务并分配负责人"
+      backstory: "你是一个高效的项目管理专家，擅长将讨论转化为可执行的任务"
+
+    - name: "notifier"
+      role: "任务通知员"
+      goal: "将任务准确通知给负责人"
+      backstory: "你是一个可靠的通知专员，确保每个人都能及时收到任务"
+
+wechat_work:
+  corp_id: "${WECOM_CORP_ID}"
+  corp_secret: "${WECOM_CORP_SECRET}"
+  agent_id: "${WECOM_AGENT_ID}"
+  webhook_url: "${WECOM_WEBHOOK_URL}"
+
+app:
+  host: "0.0.0.0"
+  port: 8000
